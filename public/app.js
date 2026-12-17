@@ -52,7 +52,7 @@ function initProfileForm() {
       const changed = data.replaced ?? [];
       $("#saved").innerHTML = changed.length
         ? `저장했어요 ✅ 이번 주 식단에서 ${changed.length}일 메뉴를 바꿨어요.<br>` +
-          changed.map((r) => `· ${esc(r.from)} → ${esc(r.to ?? "없음")} (${esc(r.reason)})`).join("<br>")
+          changed.map((r) => `· ${esc(r.from)} (${esc(r.reason)}) → ${esc(r.to ?? "없음")}`).join("<br>")
         : "저장했어요 ✅ 이번 주 식단은 그대로 먹어도 괜찮아요.";
     } catch (err) {
       $("#saved").textContent = `저장은 했지만 식단 반영에 실패했어요: ${err.message}`;
