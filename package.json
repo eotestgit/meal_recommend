@@ -1,0 +1,15 @@
+{
+  "name": "meal-recommend",
+  "version": "0.1.0",
+  "description": "날씨와 성장기 영양을 고려한 주간 저녁 메뉴 추천 앱",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "check": "node scripts/check-menus.js",
+    "test": "node --test test/",
+    "import": "node --env-file-if-exists=.env scripts/import-recipes.js",
+    "retag": "node scripts/import-recipes.js --offline"
+  }
+}

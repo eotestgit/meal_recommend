@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff8a3d" />
+  <title>오늘 저녁 뭐 먹지?</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>🍚 이번 주 저녁</h1>
+    <p id="mode" class="sub"></p>
+  </header>
+
+  <main>
+    <section id="view-plan" class="view active">
+      <button id="btn-generate" class="primary">이번 주 식단 만들기</button>
+      <div id="status" class="status"></div>
+      <div id="plan"></div>
+    </section>
+
+    <section id="view-shopping" class="view">
+      <div id="shopping"><p class="empty">먼저 식단을 만들어 주세요.</p></div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <form id="profile-form">
+        <label>나이
+          <select name="age">
+            <option value="">선택 안 함</option>
+            <!-- 만 1세 ~ 만 19세: app.js에서 채움 -->
+          </select>
+        </label>
+        <label>알레르기 (쉼표로 구분)
+          <input name="allergies" placeholder="예: 계란, 우유, 갑각류" />
+          <small class="hint">계란→달걀·마요네즈, 우유→치즈·버터처럼 관련 재료도 함께 걸러요.</small>
+        </label>
+        <label>싫어하는 음식 (쉼표로 구분)
+          <input name="dislikes" placeholder="예: 가지, 버섯" />
+        </label>
+        <label>최대 조리 시간(분)
+          <input name="maxCookMinutes" type="number" min="10" max="90" value="40" />
+        </label>
+        <button class="primary" type="submit">저장</button>
+        <p id="saved" class="status"></p>
+      </form>
+      <p class="note">※ 영양 정보는 참고용이며 의학적 조언이 아닙니다.</p>
+    </section>
+  </main>
+
+  <dialog id="recipe"></dialog>
+
+  <nav class="tabs">
+    <button data-view="plan" class="active">식단</button>
+    <button data-view="shopping">장보기</button>
+    <button data-view="profile">아이 프로필</button>
+  </nav>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
