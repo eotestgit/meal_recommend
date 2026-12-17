@@ -1,0 +1,133 @@
+:root {
+  --accent: #ff8a3d;
+  --accent-dark: #e06f22;
+  --green: #2e9e5b;
+  --bg: #fff8f1;
+  --card: #fff;
+  --text: #2b2118;
+  --muted: #8a7b6d;
+  --radius: 16px;
+  /* shadcn 토큰 이름을 따른 보조 색 (Stone + Orange 테마 계열) */
+  --secondary: #f5f0ea;   /* 배지 기본 배경: 바탕(#fff8f1)보다 살짝 진한 따뜻한 회색 */
+  --border: #eadfd2;
+  --today-bg: #ffedd5;    /* Tailwind orange-100 */
+  --today-fg: #9a3412;    /* Tailwind orange-800 (orange-700은 대비 4.5:1 경계라 한 단계 진하게) */
+  --secondary-fg: #6f6152;/* 배지 기본 글자 (대비 5.3:1) */
+  --today-border: #fdba74;/* Tailwind orange-300 */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+.top { padding: 20px 16px 8px; max-width: 560px; margin: 0 auto; }
+.top h1 { margin: 0; font-size: 22px; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+main { max-width: 560px; margin: 0 auto; padding: 8px 16px; }
+.view { display: none; }
+.view.active { display: block; }
+
+button.primary {
+  width: 100%; padding: 14px; border: 0; border-radius: var(--radius);
+  background: var(--accent); color: #fff; font-size: 16px; font-weight: 700;
+}
+button.primary:active { background: var(--accent-dark); }
+button.primary:disabled { opacity: .6; }
+.status { color: var(--muted); font-size: 13px; margin: 8px 2px; min-height: 18px; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 14px;
+  margin: 10px 0; box-shadow: 0 2px 8px rgba(80, 50, 20, .08); cursor: pointer;
+}
+/* 오늘 카드: 장보기 '오늘' 배지와 같은 주황 soft 톤 */
+.card.today { border: 1.5px solid var(--today-border); box-shadow: 0 2px 10px rgba(249, 115, 22, .15); }
+.today-badge {
+  display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; line-height: 20px;
+  color: var(--today-fg); background: var(--today-bg); border: 1px solid var(--today-border);
+}
+.card.today .row > span:first-child { color: var(--today-fg); font-weight: 600; }
+.card .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.card h3 { margin: 8px 0 4px; font-size: 18px; }
+.card .why { font-size: 13px; color: var(--muted); margin: 0; }
+.badge {
+  display: inline-block; background: #e6f6ec; color: var(--green);
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-left: 6px;
+}
+.growth-point { font-size: 13px; color: var(--green); margin: 6px 0 0; }
+.swap {
+  margin-top: 10px; padding: 6px 12px; border: 1px solid #eadfd2; border-radius: 999px;
+  background: #fff; color: var(--muted); font-size: 13px;
+}
+
+/* 장보기 카테고리 아코디언 (shadcn Accordion 스타일: 머리글 + 아래 구분선 + 회전하는 화살표) */
+.shop-toolbar { display: flex; justify-content: flex-end; margin: 4px 0 2px; }
+.link-btn { border: 0; background: none; color: var(--secondary-fg); font-size: 13px; padding: 6px 2px; text-decoration: underline; text-underline-offset: 3px; }
+.shop-group { border-bottom: 1px solid var(--border); }
+.shop-group > summary {
+  display: flex; align-items: center; gap: 8px; padding: 14px 2px; cursor: pointer;
+  list-style: none; font-size: 15px; font-weight: 600;
+}
+.shop-group > summary::-webkit-details-marker { display: none; }
+.shop-group > summary:focus-visible { outline: 2px solid var(--today-border); outline-offset: 2px; border-radius: 8px; }
+.shop-group .cat { flex: 1; }
+.shop-group .count { font-size: 12px; font-weight: 500; color: var(--secondary-fg); }
+.shop-group .count.complete { color: var(--green); font-weight: 600; }
+.shop-group .chevron {
+  width: 8px; height: 8px; margin: 0 4px 3px 2px;
+  border-right: 2px solid var(--secondary-fg); border-bottom: 2px solid var(--secondary-fg);
+  transform: rotate(45deg); transition: transform .2s ease;
+}
+.shop-group[open] .chevron { transform: rotate(-135deg); margin-bottom: -3px; }
+.shop-items { padding-bottom: 10px; }
+.shop-item {
+  display: flex; gap: 10px; align-items: flex-start; background: var(--card);
+  border-radius: 12px; padding: 10px 12px; margin: 6px 0;
+}
+.shop-item input { margin-top: 3px; width: 18px; height: 18px; }
+.shop-item.done span.name { text-decoration: line-through; color: var(--muted); }
+.shop-item small { display: block; color: var(--muted); }
+
+/* 장보기: 메뉴(요일) 태그 — shadcn Badge(secondary/soft) 스타일
+   기본: 따뜻한 중립색, 오늘: 주황 soft 배지 (orange-100 배경 + orange-800 글자) */
+.menu-refs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.menu-ref {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 6px;
+  font-size: 12px; line-height: 20px; color: var(--secondary-fg);
+  background: var(--secondary); border: 1px solid var(--border);
+}
+.menu-ref.today {
+  color: var(--today-fg); background: var(--today-bg); border-color: var(--today-border); font-weight: 600;
+}
+
+form label { display: block; margin: 14px 0; font-size: 14px; font-weight: 600; }
+form input, form select {
+  display: block; width: 100%; margin-top: 6px; padding: 12px;
+  border: 1px solid #e5d8c9; border-radius: 12px; font-size: 16px; background: #fff;
+}
+form .hint { display: block; margin-top: 6px; font-weight: 400; font-size: 12px; color: var(--muted); }
+#saved { line-height: 1.6; }
+.note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+
+dialog { width: min(92vw, 520px); border: 0; border-radius: 20px; padding: 20px; max-height: 85vh; }
+dialog::backdrop { background: rgba(0, 0, 0, .4); }
+dialog h2 { margin-top: 0; }
+dialog ul, dialog ol { padding-left: 20px; line-height: 1.6; }
+dialog .close { margin-top: 12px; }
+dialog .recipe-img { width: 100%; border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; }
+dialog .meta { color: var(--muted); font-size: 13px; margin: -8px 0 8px; }
+dialog .seasonings { font-size: 14px; color: var(--muted); }
+dialog .source { font-size: 11px; color: var(--muted); border-top: 1px solid #f0e6da; padding-top: 10px; margin-top: 16px; }
+
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #fff;
+  border-top: 1px solid #eadfd2; padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs button {
+  flex: 1; padding: 16px 0; border: 0; background: none; font-size: 15px; color: var(--muted);
+}
+.tabs button.active { color: var(--accent-dark); font-weight: 700; }
