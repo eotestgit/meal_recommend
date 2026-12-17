@@ -147,7 +147,7 @@ function renderShopping(groups, days = []) {
     const r = toRef(m);
     const isToday = r.date === today;
     const date = shortDate(r.date);
-    const day = r.weekday ? `(${r.weekday}요일${date ? " " + date : ""}${isToday ? " · 오늘" : ""})` : "";
+    const day = r.weekday ? ` (${r.weekday}요일${date ? " " + date : ""}${isToday ? " · 오늘" : ""})` : "";
     return `<span class="menu-ref${isToday ? " today" : ""}">${esc(r.name)}${esc(day)}</span>`;
   };
   // 카테고리 접기/펼치기 (shadcn Accordion 방식, 여러 개 동시에 열 수 있음). 열린 카테고리는 기억한다.
