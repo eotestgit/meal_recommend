@@ -1,0 +1,9 @@
+node_modules/
+.env
+.DS_Store
+
+# 공공 레시피 원본 응답 (npm run import 로 다시 받을 수 있음)
+data/raw/
+
+# 개인 Claude Code 설정
+.claude/settings.local.json
